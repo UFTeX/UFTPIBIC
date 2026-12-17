@@ -27,6 +27,10 @@ pdflatex meu-projeto.tex
 pdflatex meu-projeto.tex
 ```
 
+### Para quem mantém a classe
+
+O arquivo-fonte é o `uftpibic.dtx`; o `uftpibic.cls` é gerado a partir dele com `make sty` (ou `pdflatex uftpibic.ins`). Edite sempre o `.dtx` e regenere o `.cls`; `make doc` gera o manual em PDF.
+
 ## 3. Opções de Classe
 
 ```latex
@@ -52,13 +56,15 @@ pdflatex meu-projeto.tex
 | *(nenhuma)* | Projeto do aluno | Mostra Nome do Aluno, Curso, Orientador(es) e Palavras-chave. |
 | `professor` | Projeto do orientador | Mostra Título, Orientador(es), Curso, Local de Execução, **Equipe Executora** e Palavras-chave. Margens e cabeçalho próprios. |
 | `report` | Relatório parcial/final | Folha de rosto com Título, Autor, Orientador(es), Grande Área e Palavras-chave. Rodapé com logos da UFT e do CNPq. |
+| `finalreport` | Relatório final (modelo da Coordenação de Iniciação Científica) | Cabeçalho institucional da Propesq com os logos, título em destaque, um ou mais autores com afiliações em nota de rodapé (ver `\affiliation`), Orientador(es) e Grande Área. Margens de 2 cm e sem caixas coloridas nos títulos. |
 
-Essas três opções são mutuamente exclusivas — escolha uma por documento. As opções de fonte e cor (3.1 e 3.2) podem ser combinadas livremente com qualquer uma delas.
+Essas quatro opções são mutuamente exclusivas — escolha uma por documento. As opções de fonte e cor (3.1 e 3.2) podem ser combinadas livremente com qualquer uma delas.
 
 ```latex
 \documentclass[12pt, consuni]{uftpibic}            % projeto do aluno
 \documentclass[12pt, consuni, professor]{uftpibic}  % projeto do orientador
 \documentclass[12pt, report]{uftpibic}              % relatório
+\documentclass[12pt, finalreport]{uftpibic}         % relatório final
 ```
 
 ## 4. Comandos de Metadados
@@ -68,7 +74,8 @@ Devem ser declarados no **preâmbulo**, antes de `\begin{document}`.
 | Comando | Argumentos | Função | Exemplo |
 | :--- | :--- | :--- | :--- |
 | `\title{#1}` | Título | Título do projeto/relatório. | `\title{Análise de Dados Climáticos}` |
-| `\author{#1}{#2}` | Nome, Sobrenome | Nome do aluno/bolsista. | `\author{Ana}{Pereira}` |
+| `\author[#1]{#2}{#3}` | Chaves de afiliação (opcional), Nome, Sobrenome | Nome do aluno/bolsista. No modo `finalreport` pode ser repetido para vários autores; as chaves remetem a `\affiliation`. | `\author[uft]{Ana}{Pereira}` |
+| `\affiliation{#1}{#2}` | Chave, Texto | Afiliação de autor, impressa em nota de rodapé numerada (modo `finalreport`). | `\affiliation{uft}{Universidade Federal do Tocantins}` |
 | `\advisor{#1}{#2}{#3}{#4}` | Título, Nome, Sobrenome, Grau | Orientador. Repita para coorientador(es). | `\advisor{Prof.}{Carlos}{Rocha}{Dr.}` |
 | `\department{#1}` | Nome do Curso | Curso do aluno. | `\department{Ciência da Computação}` |
 | `\area{#1}` | Grande Área CNPq | Grande área do conhecimento. Impressa apenas no modo `report`. | `\area{Ciências Exatas e da Terra}` |
@@ -107,7 +114,8 @@ Devem ser declarados no **preâmbulo**, antes de `\begin{document}`.
 
 ## 6. Formatação Automática
 
-* **Margens:** `top=5cm`, `bottom=2cm` (`3cm` no modo `report`), `left=2cm`, `right=2cm`.
+* **Margens:** `top=5cm`, `bottom=2cm` (`3cm` no modo `report`), `left=2cm`, `right=2cm`; no modo `finalreport`, 2 cm em todos os lados.
+* **Referências:** a classe desativa a lista de páginas de citação (_backref_). As linhas `\renewcommand{\backref}...` de preâmbulos antigos continuam funcionando, mas não são mais necessárias.
 * **Espaçamento:** 1,5 entre linhas.
 * **Capítulos e seções:** formatados em caixa colorida (cor definida pela Seção 3.2).
 * **Numeração:** Equações, Figuras e Tabelas têm numeração contínua, sem reiniciar a cada capítulo.
